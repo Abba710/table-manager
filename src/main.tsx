@@ -1,4 +1,6 @@
 import "@/index.css";
+import { shadcn } from "@clerk/ui/themes";
+
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -21,6 +23,10 @@ function RootLayout() {
 
   return (
     <ClerkProvider
+      appearance={{
+        theme: shadcn,
+        cssLayerName: "clerk",
+      }}
       routerPush={(to) => navigate(to)}
       routerReplace={(to) => navigate(to, { replace: true })}
       signInUrl="/login"
