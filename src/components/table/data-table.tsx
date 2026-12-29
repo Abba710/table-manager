@@ -16,9 +16,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ToolBar } from "./toolbar";
 
 import { features, type DataTableFeatures } from "./data-table-features";
-import { Input } from "../ui/input";
 import { DataTablePagination } from "./data-table-pagination";
 
 interface DataTableProps<TData extends RowData> {
@@ -52,21 +52,17 @@ export function DataTable<TData extends RowData>({
 
   return (
     <div className="flex h-full w-full min-w-0 flex-col gap-3">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <Input
-          placeholder="Filter emails..."
-          aria-label="Filter emails"
-          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-            table.getColumn("email")?.setFilterValue(event.target.value)
-          }
-          className="h-10 w-full bg-background shadow-xs sm:h-9 sm:max-w-sm"
-        />
-      </div>
-
       <div className="min-w-0 overflow-hidden rounded-lg border bg-card shadow-sm">
+        <div className="flex gap-2 sm:flex-row sm:items-center p-2 bg-muted/70">
+          <ToolBar
+            value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+              table.getColumn("email")?.setFilterValue(event.target.value)
+            }
+          />
+        </div>
         <Table className="text-sm tabular-nums">
-          <TableHeader className="bg-muted/70">
+          <TableHeader className="">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
@@ -88,6 +84,7 @@ export function DataTable<TData extends RowData>({
               </TableRow>
             ))}
           </TableHeader>
+
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
